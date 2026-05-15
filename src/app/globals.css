@@ -1,0 +1,1442 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f6f8f5;
+  --foreground: #17231b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.surface {
+  @apply border border-slate-200 bg-white shadow-soft;
+}
+
+.agro-screen {
+  --green-900: #062d1d;
+  --green-800: #064225;
+  --green-700: #0b6b34;
+  --green-600: #168a3a;
+  --green-500: #2faa42;
+  --green-100: #eaf7ee;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --blue: #2563eb;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius: 18px;
+  min-height: 100vh;
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.agro-screen button,
+.agro-screen input,
+.agro-screen select {
+  font: inherit;
+}
+
+.agro-login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  background:
+    linear-gradient(90deg, rgba(3, 31, 20, 0.98), rgba(3, 31, 20, 0.75)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.agro-login-panel {
+  padding: 50px 45px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.agro-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 70px;
+  min-width: 0;
+}
+
+.agro-brand-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #35c659, #0b6b34);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.agro-brand-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.agro-brand.compact {
+  margin-bottom: 30px;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.agro-brand-copy {
+  min-width: 0;
+}
+
+.agro-brand h1 {
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.agro-brand span {
+  color: #59d66f;
+}
+
+.agro-brand small {
+  display: block;
+  color: #7be083;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.agro-login-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.agro-login-card h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  font-weight: 750;
+}
+
+.agro-login-card p {
+  color: #d9f7df;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.agro-form-group {
+  margin-bottom: 18px;
+}
+
+.agro-form-group label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #e8f8eb;
+}
+
+.agro-form-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  outline: none;
+}
+
+.agro-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0 14px;
+}
+
+.agro-input-shell svg {
+  width: 17px;
+  height: 17px;
+  color: #75df84;
+  flex-shrink: 0;
+}
+
+.agro-input-shell input {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+
+.agro-form-group input::placeholder {
+  color: #a7b9ae;
+}
+
+.agro-login-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  margin-bottom: 22px;
+  color: #d5eedd;
+}
+
+.agro-login-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agro-login-options a {
+  color: #75df84;
+  text-decoration: none;
+}
+
+.agro-btn-primary,
+.agro-btn-google {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.agro-btn-primary {
+  background: linear-gradient(135deg, #35b747, #13802f);
+}
+
+.agro-btn-primary:hover,
+.agro-btn-google:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(47, 170, 66, 0.35);
+}
+
+.agro-btn-google {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.agro-btn-google svg {
+  width: 17px;
+  height: 17px;
+}
+
+.agro-login-separator {
+  text-align: center;
+  margin: 18px 0 10px !important;
+}
+
+.agro-login-hero {
+  position: relative;
+  padding: 90px 70px;
+  display: flex;
+  align-items: center;
+}
+
+.agro-login-hero-content {
+  max-width: 520px;
+  margin-left: 80px;
+}
+
+.agro-login-hero h2 {
+  font-size: 46px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.agro-login-hero h2 span {
+  color: #65e071;
+}
+
+.agro-login-hero p {
+  color: #e6f4e9;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.agro-login-benefits {
+  position: absolute;
+  bottom: 50px;
+  left: 150px;
+  right: 150px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #dff7e5;
+  font-size: 13px;
+}
+
+.agro-benefit {
+  display: grid;
+  gap: 7px;
+}
+
+.agro-benefit svg {
+  width: 24px;
+  height: 24px;
+  color: #65e071;
+}
+
+.agro-benefit span {
+  font-weight: 700;
+}
+
+.agro-benefit small {
+  color: #dff7e5;
+}
+
+.agro-app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+}
+
+.agro-sidebar {
+  background: linear-gradient(180deg, #06331f, #021a10);
+  color: white;
+  padding: 24px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.agro-sidebar .agro-brand {
+  margin-bottom: 30px;
+}
+
+.agro-sidebar .agro-brand-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.agro-sidebar .agro-brand-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.agro-sidebar .agro-brand h1 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.agro-menu-section {
+  margin-top: 25px;
+}
+
+.agro-menu-section small {
+  display: block;
+  color: #8ab99a;
+  margin-bottom: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.agro-menu-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dff7e5;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.agro-menu-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.agro-menu-item.active,
+.agro-menu-item:hover {
+  background: linear-gradient(135deg, #2ea043, #107c33);
+  color: white;
+}
+
+.agro-main {
+  padding: 26px;
+  overflow-x: hidden;
+}
+
+.agro-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.agro-topbar h2 {
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.agro-topbar small {
+  color: var(--gray-500);
+}
+
+.agro-view-toggle {
+  display: flex;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.agro-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+.agro-view-toggle button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.agro-view-toggle button.active {
+  background: var(--green-900);
+  color: white;
+}
+
+.agro-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 22px;
+}
+
+.agro-content-grid,
+.agro-side-panel {
+  display: grid;
+  gap: 22px;
+}
+
+.agro-side-panel {
+  align-content: start;
+}
+
+.agro-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.agro-card {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.agro-card:hover {
+  border-color: rgba(22, 138, 58, 0.22);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.agro-section-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+  color: white;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.agro-section-hero > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.agro-section-hero svg {
+  width: 25px;
+  height: 25px;
+}
+
+.agro-section-hero h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.agro-section-hero p {
+  margin-top: 4px;
+  color: #dff7e5;
+  line-height: 1.5;
+}
+
+.agro-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.agro-record-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.agro-record-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--green-100);
+  color: var(--green-700);
+  flex-shrink: 0;
+}
+
+.agro-record-icon.warning {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.agro-record-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.agro-record-card h3 {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.agro-record-card p {
+  margin-top: 4px;
+  color: var(--gray-500);
+  font-size: 14px;
+}
+
+.agro-record-card small {
+  display: block;
+  margin-top: 10px;
+  color: var(--gray-500);
+}
+
+.agro-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--gray-700);
+  font-size: 13px;
+}
+
+.agro-stack-list {
+  display: grid;
+  gap: 12px;
+}
+
+.agro-compact-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.agro-compact-row:has(.agro-risk.high) {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.agro-compact-row > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--green-700);
+}
+
+.agro-compact-row strong {
+  display: block;
+  font-size: 14px;
+}
+
+.agro-compact-row small {
+  display: block;
+  margin-top: 3px;
+  color: var(--gray-500);
+}
+
+.agro-inline-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green-700);
+  color: white;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.agro-inline-action:disabled,
+.agro-chat-input button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.agro-inline-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+.agro-icon-action {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  background: white;
+  color: var(--green-700);
+  cursor: pointer;
+}
+
+.agro-icon-action:hover {
+  background: var(--green-100);
+}
+
+.agro-icon-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+.agro-action-status {
+  margin-top: 14px;
+  border-radius: 10px;
+  background: var(--green-100);
+  color: var(--green-800);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.agro-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.agro-empty-state > svg {
+  width: 34px;
+  height: 34px;
+  color: var(--green-700);
+}
+
+.agro-empty-state h3 {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.agro-empty-state p {
+  max-width: 680px;
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+
+.agro-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 115px;
+}
+
+.agro-kpi-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.agro-kpi-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.agro-kpi-green {
+  background: var(--green-800);
+}
+
+.agro-kpi-orange {
+  background: var(--orange);
+}
+
+.agro-kpi-red {
+  background: var(--red);
+}
+
+.agro-kpi-card small {
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+.agro-kpi-card h3 {
+  font-size: 28px;
+  margin: 4px 0;
+  font-weight: 800;
+}
+
+.agro-success-text {
+  color: var(--green-600) !important;
+}
+
+.agro-warning-text {
+  color: #f97316 !important;
+}
+
+.agro-danger-text {
+  color: var(--red) !important;
+}
+
+.agro-two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+
+.agro-three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 22px;
+}
+
+.agro-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.agro-section-title h3 {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.agro-section-title a {
+  color: var(--green-700);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.agro-machine-feature {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 18px;
+  align-items: center;
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.agro-machine-img {
+  height: 120px;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)),
+    url("https://images.unsplash.com/photo-1530267981375-f0de937f5f13?auto=format&fit=crop&w=600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.agro-tag {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agro-machine-stats {
+  display: flex;
+  gap: 25px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.agro-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.agro-alert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.agro-alert-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.agro-bg-red {
+  background: var(--red);
+}
+
+.agro-bg-orange {
+  background: var(--orange);
+}
+
+.agro-bg-green {
+  background: var(--green-600);
+}
+
+.agro-bar-chart {
+  height: 180px;
+  display: flex;
+  align-items: end;
+  gap: 24px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.agro-bar {
+  width: 34px;
+  border-radius: 8px 8px 0 0;
+  background: var(--green-600);
+}
+
+.agro-bar.red {
+  background: var(--red);
+}
+
+.agro-bar.orange {
+  background: var(--orange);
+}
+
+.agro-bar-150 {
+  height: 150px;
+}
+
+.agro-bar-95 {
+  height: 95px;
+}
+
+.agro-bar-90 {
+  height: 90px;
+}
+
+.agro-bar-55 {
+  height: 55px;
+}
+
+.agro-line-chart {
+  height: 180px;
+  background:
+    linear-gradient(180deg, rgba(47, 170, 66, 0.22), rgba(47, 170, 66, 0.03)),
+    radial-gradient(circle at 20% 70%, var(--green-500) 0 3px, transparent 4px),
+    radial-gradient(circle at 45% 45%, var(--green-500) 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 28%, var(--green-500) 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 45%, var(--green-500) 0 3px, transparent 4px);
+  border-radius: 14px;
+  position: relative;
+}
+
+.agro-line-chart::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 85px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-600), var(--green-500));
+  transform: skewY(-8deg);
+  border-radius: 10px;
+}
+
+.agro-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--gray-200);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.agro-quick-action {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 18px 8px;
+  min-height: 86px;
+  text-align: center;
+  border: none;
+  border-right: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+  cursor: pointer;
+  font-size: 13px;
+  background: white;
+  color: var(--gray-900);
+}
+
+.agro-quick-action svg {
+  width: 24px;
+  height: 24px;
+  color: var(--green-700);
+}
+
+.agro-quick-action:hover {
+  background: var(--green-100);
+}
+
+.agro-table-wrap {
+  overflow-x: auto;
+}
+
+.agro-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.agro-table th,
+.agro-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--gray-200);
+  text-align: left;
+}
+
+.agro-table th {
+  font-size: 12px;
+  color: var(--gray-500);
+  text-transform: uppercase;
+}
+
+.agro-table tbody tr:hover {
+  background: var(--gray-50);
+}
+
+.agro-risk {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agro-risk.high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.agro-risk.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.agro-risk.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.agro-copilot-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.agro-copilot-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+  color: white;
+  padding: 22px;
+}
+
+.agro-copilot-header > svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.agro-copilot-header h3 {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.agro-chat-body {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.agro-bubble {
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.agro-bubble.user {
+  background: var(--green-100);
+  color: var(--green-900);
+  margin-left: 25px;
+}
+
+.agro-bubble.ai {
+  background: var(--gray-100);
+}
+
+.agro-chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.agro-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  outline: none;
+}
+
+.agro-chat-input button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green-700);
+  color: white;
+  cursor: pointer;
+}
+
+.agro-chat-input button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.agro-weather-card h3 {
+  margin-bottom: 8px;
+  font-weight: 750;
+}
+
+.agro-weather-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0 20px;
+}
+
+.agro-weather-main strong {
+  font-size: 34px;
+}
+
+.agro-weather-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.agro-weather-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.agro-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.agro-location svg,
+.agro-tag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.agro-producer-only,
+.agro-dealer-only {
+  display: block;
+}
+
+.agro-screen.dealer .agro-producer-only {
+  display: none;
+}
+
+.agro-screen.producer .agro-dealer-only {
+  display: none;
+}
+
+.agro-analysis-copy {
+  line-height: 1.7;
+  color: var(--gray-700);
+  margin-bottom: 18px;
+}
+
+.agro-recommendations {
+  margin: 12px 0 0 20px;
+  line-height: 1.8;
+}
+
+.agro-dashboard-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: var(--green-800);
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.agro-dashboard-notice svg {
+  width: 16px;
+  height: 16px;
+}
+
+.agro-spin {
+  animation: agro-spin 0.85s linear infinite;
+}
+
+@keyframes agro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.agro-rag-page {
+  --green-900: #062d1d;
+  --green-800: #064225;
+  --green-700: #0b6b34;
+  --green-600: #168a3a;
+  --green-100: #eaf7ee;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius: 18px;
+  min-height: 100vh;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: 28px;
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.agro-rag-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(6, 45, 29, 0.94), rgba(11, 107, 52, 0.86)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80");
+  background-position: center;
+  background-size: cover;
+  color: white;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.agro-rag-hero span {
+  display: inline-flex;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.agro-rag-hero h1 {
+  font-size: 34px;
+  font-weight: 850;
+}
+
+.agro-rag-hero p {
+  max-width: 680px;
+  margin-top: 10px;
+  color: #e6f4e9;
+  line-height: 1.6;
+}
+
+.agro-rag-hero > svg {
+  width: 56px;
+  height: 56px;
+  color: #7be083;
+  flex-shrink: 0;
+}
+
+.agro-rag-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) 1.15fr;
+  gap: 22px;
+}
+
+.agro-rag-form,
+.agro-rag-query form {
+  display: grid;
+  gap: 14px;
+}
+
+.agro-rag-form label,
+.agro-rag-query label {
+  display: grid;
+  gap: 7px;
+  color: var(--gray-700);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.agro-rag-form input,
+.agro-rag-query textarea {
+  width: 100%;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  background: white;
+  padding: 12px 13px;
+  color: var(--gray-900);
+  outline: none;
+}
+
+.agro-rag-form input:focus,
+.agro-rag-query textarea:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 3px rgba(47, 170, 66, 0.13);
+}
+
+.agro-rag-query {
+  display: grid;
+  gap: 18px;
+}
+
+.agro-rag-query textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.agro-rag-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.agro-rag-examples span {
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  background: var(--gray-50);
+  color: var(--gray-700);
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agro-rag-answer,
+.agro-rag-sources {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--gray-200);
+  padding-top: 18px;
+}
+
+.agro-rag-answer h3,
+.agro-rag-sources h3 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.agro-rag-answer p {
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+
+@media (max-width: 1200px) {
+  .agro-dashboard-grid,
+  .agro-two-col,
+  .agro-three-col,
+  .agro-kpi-grid,
+  .agro-list-grid,
+  .agro-rag-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agro-app {
+    grid-template-columns: 1fr;
+  }
+
+  .agro-sidebar {
+    position: relative;
+    height: auto;
+  }
+
+  .agro-login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .agro-login-hero {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .agro-login-panel,
+  .agro-main {
+    padding: 24px 18px;
+  }
+
+  .agro-brand {
+    margin-bottom: 38px;
+  }
+
+  .agro-login-options,
+  .agro-topbar,
+  .agro-machine-feature {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .agro-topbar {
+    display: grid;
+  }
+
+  .agro-view-toggle {
+    width: 100%;
+  }
+
+  .agro-view-toggle button {
+    flex: 1;
+    padding-inline: 10px;
+  }
+
+  .agro-machine-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .agro-machine-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .agro-quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .agro-compact-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .agro-compact-row .agro-risk {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .agro-rag-page {
+    padding: 18px;
+  }
+
+  .agro-rag-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .agro-rag-hero h1 {
+    font-size: 28px;
+  }
+}

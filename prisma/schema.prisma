@@ -1,0 +1,399 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  PRODUCER
+  DEALER
+  ADMIN
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AlertStatus {
+  OPEN
+  RESOLVED
+}
+
+enum QuoteRequestStatus {
+  PENDING
+  IN_PROGRESS
+  DONE
+}
+
+enum ComponentSystemType {
+  HYDRAULIC
+  ENGINE
+  TRANSMISSION
+  ELECTRICAL
+  FUEL
+  ROTOR
+}
+
+enum MachineHourSource {
+  MANUAL
+  TELEMETRY
+  IMPORTED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole
+  createdAt    DateTime @default(now())
+
+  producer          Producer?
+  dealer            Dealer?
+  aiInteractionLogs AIInteractionLog[]
+
+  @@index([role])
+}
+
+model Producer {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  name      String
+  phone     String?
+  createdAt DateTime @default(now())
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farms         Farm[]
+  quoteRequests QuoteRequest[]
+
+  @@index([name])
+}
+
+model Farm {
+  id         String   @id @default(cuid())
+  producerId String
+  name       String
+  city       String
+  state      String
+  regionId   String?
+  createdAt  DateTime @default(now())
+
+  producer Producer  @relation(fields: [producerId], references: [id], onDelete: Cascade)
+  region   Region?   @relation(fields: [regionId], references: [id], onDelete: SetNull)
+  machines Machine[]
+
+  @@index([producerId])
+  @@index([regionId])
+  @@index([city, state])
+}
+
+model Dealer {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  name      String
+  city      String
+  state     String
+  email     String
+  phone     String?
+  createdAt DateTime @default(now())
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stockItems    Stock[]
+  quoteRequests QuoteRequest[]
+
+  @@index([city, state])
+  @@index([email])
+}
+
+model Machine {
+  id           String   @id @default(cuid())
+  farmId       String
+  brand        String
+  model        String
+  year         Int?
+  type         String
+  currentHours Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt    DateTime @default(now())
+
+  farm              Farm               @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  maintenanceOrders MaintenanceOrder[]
+  alerts            Alert[]
+  predictions       Prediction[]
+  quoteRequests     QuoteRequest[]
+  components        MachineComponent[]
+  failureEvents     FailureEvent[]
+  hourLogs          MachineHourLog[]
+
+  @@index([farmId])
+  @@index([brand, model])
+  @@index([type])
+}
+
+model Part {
+  id                String   @id @default(cuid())
+  name              String
+  code              String   @unique
+  category          String
+  compatibleMachine String?
+  usefulLifeHours   Int?
+  createdAt         DateTime @default(now())
+
+  stockItems        Stock[]
+  maintenanceOrders MaintenanceOrder[]
+  alerts            Alert[]
+  predictions       Prediction[]
+  quoteRequests     QuoteRequest[]
+  failureEvents     FailureEvent[]
+
+  @@index([category])
+  @@index([compatibleMachine])
+}
+
+model Stock {
+  id          String   @id @default(cuid())
+  dealerId    String
+  partId      String
+  quantity    Int      @default(0)
+  minQuantity Int      @default(0)
+  price       Decimal  @default(0) @db.Decimal(12, 2)
+  updatedAt   DateTime @updatedAt
+
+  dealer Dealer @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  part   Part   @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([dealerId, partId])
+  @@index([partId])
+}
+
+model MaintenanceOrder {
+  id              String   @id @default(cuid())
+  machineId       String
+  partId          String?
+  description     String   @db.Text
+  hoursMachine    Decimal  @db.Decimal(12, 2)
+  maintenanceType String
+  createdAt       DateTime @default(now())
+
+  machine Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  part    Part?   @relation(fields: [partId], references: [id], onDelete: SetNull)
+
+  @@index([machineId])
+  @@index([partId])
+  @@index([maintenanceType])
+}
+
+model Alert {
+  id        String      @id @default(cuid())
+  title     String
+  message   String      @db.Text
+  riskLevel RiskLevel
+  status    AlertStatus @default(OPEN)
+  machineId String?
+  partId    String?
+  createdAt DateTime    @default(now())
+
+  machine Machine? @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  part    Part?    @relation(fields: [partId], references: [id], onDelete: SetNull)
+
+  @@index([riskLevel])
+  @@index([status])
+  @@index([machineId])
+  @@index([partId])
+}
+
+model Prediction {
+  id                  String    @id @default(cuid())
+  machineId           String?
+  partId              String
+  predictedDemand     Int
+  riskLevel           RiskLevel
+  recommendedPurchase Int
+  periodDays          Int
+  explanation         String    @db.Text
+  createdAt           DateTime  @default(now())
+
+  machine Machine? @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  part    Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@index([machineId])
+  @@index([partId])
+  @@index([riskLevel])
+}
+
+model QuoteRequest {
+  id         String             @id @default(cuid())
+  producerId String
+  dealerId   String
+  machineId  String
+  partId     String
+  message    String?            @db.Text
+  status     QuoteRequestStatus @default(PENDING)
+  createdAt  DateTime           @default(now())
+
+  producer Producer @relation(fields: [producerId], references: [id], onDelete: Cascade)
+  dealer   Dealer   @relation(fields: [dealerId], references: [id], onDelete: Cascade)
+  machine  Machine  @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  part     Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@index([producerId])
+  @@index([dealerId])
+  @@index([machineId])
+  @@index([partId])
+  @@index([status])
+}
+
+model MachineComponent {
+  id         String              @id @default(cuid())
+  machineId  String
+  name       String
+  systemType ComponentSystemType
+  createdAt  DateTime            @default(now())
+
+  machine       Machine        @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  failureEvents FailureEvent[]
+
+  @@index([machineId])
+  @@index([systemType])
+}
+
+model FailureEvent {
+  id          String   @id @default(cuid())
+  machineId   String
+  componentId String?
+  partId      String?
+  failureType String
+  severity    String
+  description String?  @db.Text
+  occurredAt  DateTime
+  createdAt   DateTime @default(now())
+
+  machine   Machine           @relation(fields: [machineId], references: [id], onDelete: Cascade)
+  component MachineComponent? @relation(fields: [componentId], references: [id], onDelete: SetNull)
+  part      Part?             @relation(fields: [partId], references: [id], onDelete: SetNull)
+
+  @@index([machineId])
+  @@index([componentId])
+  @@index([partId])
+  @@index([failureType])
+  @@index([occurredAt])
+}
+
+model CropSeason {
+  id         String   @id @default(cuid())
+  cropType   String
+  seasonName String
+  startDate  DateTime
+  endDate    DateTime
+  regionId   String?
+  createdAt  DateTime @default(now())
+
+  region Region? @relation(fields: [regionId], references: [id], onDelete: SetNull)
+
+  @@index([regionId])
+  @@index([cropType])
+  @@index([startDate, endDate])
+}
+
+model Region {
+  id                  String   @id @default(cuid())
+  name                String
+  state               String
+  city                String?
+  agriculturalProfile String?  @db.Text
+  createdAt           DateTime @default(now())
+
+  farms       Farm[]
+  cropSeasons CropSeason[]
+
+  @@unique([name, state, city])
+  @@index([state])
+  @@index([city])
+}
+
+model AIInteractionLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  question     String   @db.Text
+  answer       String   @db.Text
+  contextUsed  Json?
+  userFeedback String?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model MachineHourLog {
+  id        String            @id @default(cuid())
+  machineId String
+  hours     Decimal           @db.Decimal(12, 2)
+  date      DateTime
+  source    MachineHourSource
+  createdAt DateTime          @default(now())
+
+  machine Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([machineId])
+  @@index([date])
+  @@index([source])
+}
+
+model PartCategory {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  description String? @db.Text
+}
+
+model MachineBrand {
+  id      String  @id @default(cuid())
+  name    String  @unique
+  country String?
+}
+
+model SystemEvent {
+  id        String   @id @default(cuid())
+  eventType String
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@index([eventType])
+  @@index([createdAt])
+}
+
+model TechnicalDocument {
+  id        String   @id @default(cuid())
+  title     String
+  fileName  String
+  fileType  String
+  source    String
+  createdAt DateTime @default(now())
+
+  chunks DocumentChunkMetadata[]
+
+  @@index([title])
+  @@index([fileType])
+  @@index([source])
+}
+
+model DocumentChunkMetadata {
+  id                String   @id @default(cuid())
+  documentId        String
+  pineconeVectorId  String   @unique
+  contentPreview    String   @db.Text
+  pageNumber        Int?
+  machineModel      String?
+  partCode          String?
+  createdAt         DateTime @default(now())
+
+  document TechnicalDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@index([machineModel])
+  @@index([partCode])
+}
